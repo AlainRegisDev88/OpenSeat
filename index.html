@@ -11,38 +11,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">OS</span>
+  <header class="os-top">
+    <div class="os-brand">
+      <span class="os-mark" aria-hidden="true">OS</span>
       <div>
         <strong>OpenSeat</strong>
         <small>Ashesi University</small>
       </div>
     </div>
-    <input id="search" class="search" type="search" placeholder="Search a room, e.g. Apt 217, PCs, lounge" aria-label="Search rooms" />
-    <div class="clock">
-      <span id="clock-mode" class="mode">Live</span>
+    <input id="search" class="os-search" type="search" placeholder="Search a room, e.g. Apt 217, PCs, lounge" aria-label="Search rooms" />
+    <div class="os-clock">
+      <span id="clock-mode" class="os-mode">Live</span>
       <span id="clock"></span>
     </div>
   </header>
 
-  <div class="shell">
-    <aside class="side" aria-label="Filters">
+  <div class="os-shell">
+    <aside class="os-side" aria-label="Filters">
       <section>
         <h2>Study style</h2>
-        <div id="modes" class="navlist"></div>
+        <div id="modes" class="os-navlist"></div>
       </section>
       <section>
         <h2>Building</h2>
-        <div id="buildings" class="navlist"></div>
+        <div id="buildings" class="os-navlist"></div>
       </section>
       <section>
         <h2>Space</h2>
-        <div id="types" class="navlist"></div>
+        <div id="types" class="os-navlist"></div>
       </section>
-      <section class="plan">
+      <section class="os-plan">
         <h2>Plan ahead</h2>
-        <div class="plan-row">
+        <div class="os-plan-row">
           <select id="pv-day" aria-label="Day">
             <option value="live">Now</option>
             <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
@@ -51,30 +51,30 @@
           <input id="pv-time" type="time" value="10:00" step="900" disabled aria-label="Time" />
         </div>
       </section>
-      <p class="side-note">Hours: ASC revision &amp; final exams schedule, Spring 2025/26. <span id="exclusive"></span></p>
+      <p class="os-side-note">Hours: ASC revision &amp; final exams schedule, Spring 2025/26. <span id="exclusive"></span></p>
     </aside>
 
-    <main class="main">
-      <div class="summary">
+    <main class="os-main">
+      <div class="os-summary">
         <h1><span id="free-count">0</span> <span id="free-word">spaces</span> free <span id="when">now</span></h1>
-        <p id="breakdown" class="breakdown"></p>
+        <p id="breakdown" class="os-breakdown"></p>
       </div>
 
-      <p id="mine" class="mine" hidden></p>
+      <p id="mine" class="os-mine" hidden></p>
 
-      <section id="free-grid" class="grid" aria-live="polite"></section>
-      <p id="none" class="empty" hidden>Nothing free matches these filters right now. Try another building or study style.</p>
+      <section id="free-grid" class="os-grid" aria-live="polite"></section>
+      <p id="none" class="os-empty" hidden>Nothing free matches these filters right now. Try another building or study style.</p>
 
-      <details id="unavail" class="unavail">
+      <details id="unavail" class="os-unavail">
         <summary>Not available right now <span id="unavail-count"></span></summary>
-        <div id="unavail-grid" class="grid"></div>
+        <div id="unavail-grid" class="os-grid"></div>
       </details>
 
-      <footer class="foot"><span id="sync"></span> · Tap <b>Join</b> when you sit down. Your seat is counted for 90 minutes.</footer>
+      <footer class="os-foot"><span id="sync"></span> · Tap <b>Join</b> when you sit down. Your seat is counted for 90 minutes.</footer>
     </main>
   </div>
 
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="os-toast" role="status"></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
