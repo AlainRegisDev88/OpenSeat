@@ -1,7 +1,7 @@
 import "./styles.css";
 import { BUILDINGS, BUILDING_BY_ID } from "./data/buildings";
-import { LIGHT_LABEL, MODE_LABEL, ROOMS, TYPE_LABEL } from "./data/rooms";
-import { isUsable, statusOf } from "./lib/status";
+import { EXCLUSIVE_NOTE, LIGHT_LABEL, MODE_LABEL, ROOMS, TYPE_LABEL } from "./data/rooms";
+import { hoursLabel, isUsable, statusOf } from "./lib/status";
 import { DAY_NAMES, currentMoment, fmt, toMin } from "./lib/time";
 import { createStore, type Store } from "./store";
 import type { Day, LiveState, Moment, Room, RoomStatus } from "./types";
@@ -41,7 +41,7 @@ const moment = (): Moment => state.preview ?? currentMoment();
 
 function computeAll(t: Moment): Map<string, RoomStatus> {
   return new Map(ROOMS.map((r) => [
-    r.id, statusOf(r, BUILDING_BY_ID[r.building], t, t.live ? state.live[r.id] : undefined),
+    r.id, statusOf(r, t, t.live ? state.live[r.id] : undefined),
   ]));
 }
 
@@ -53,11 +53,6 @@ function matches(r: Room): boolean {
     && (state.mode === "all" || r.mode === state.mode)
     && (state.lighting === "all" || r.lighting === state.lighting)
     && (!q || `${r.name} ${b.name} ${r.features.join(" ")} ${MODE_LABEL[r.mode]}`.toLowerCase().includes(q));
-}
-
-function hoursText(id: string, day: Day): string {
-  const h = BUILDING_BY_ID[id].hours[day];
-  return h ? `${h.open}–${fmt(toMin(h.close))}` : "Closed";
 }
 
 function render() {
@@ -82,15 +77,6 @@ function render() {
     btn.querySelector(".n")!.textContent = String(n);
     btn.setAttribute("aria-pressed", String(state.building === id));
   });
-
-  const hb = $("#hours");
-  if (state.building === "all") {
-    hb.innerHTML = BUILDINGS.map((b) => `<span><b>${b.short}</b> ${hoursText(b.id, t.day)}</span>`).join("");
-  } else {
-    const b = BUILDING_BY_ID[state.building];
-    hb.innerHTML = `<span><b>${esc(b.name)}</b></span>` +
-      ([1, 6, 0] as Day[]).map((d) => `<span>${d === 1 ? "Mon–Fri" : DAY_NAMES[d]} ${hoursText(b.id, d)}</span>`).join("");
-  }
 
   renderMine();
 
@@ -119,8 +105,9 @@ function roomCard(room: Room, st: RoomStatus, t: Moment): string {
         <h3>${esc(room.name)}</h3>
         <span class="pill">${st.label}</span>
       </div>
-      <p class="where">${esc(b.name)} · ${TYPE_LABEL[room.type]} · ${room.seats} seats</p>
+      <p class="where">${esc(b.name)} · ${TYPE_LABEL[room.type]} · ~${room.seats} seats</p>
       <p class="detail">${esc(st.detail)}</p>
+      <p class="hrs">${DAY_NAMES[t.day]}: ${hoursLabel(room, t.day)}</p>
       ${st.here ? `<div class="meter"><span style="width:${pct}%"></span></div>
         <p class="here">${st.here} of ${room.seats} seats checked in</p>` : ""}
       <p class="tags">
@@ -184,18 +171,21 @@ function toast(msg: string) {
   toastTimer = window.setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function options(entries: Record<string, string>, all: string): string {
+/** Only offer filter values that actually occur in the data. */
+function options(entries: Record<string, string>, all: string, used: string[]): string {
   return `<option value="all">${all}</option>` +
-    Object.entries(entries).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+    Object.entries(entries).filter(([k]) => used.includes(k))
+      .map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
 }
 
 async function init() {
   $("#tabs").innerHTML =
     `<button data-building="all">All buildings <span class="n"></span></button>` +
     BUILDINGS.map((b) => `<button data-building="${b.id}">${b.short} <span class="n"></span></button>`).join("");
-  $("#type").innerHTML = options(TYPE_LABEL, "All spaces");
-  $("#mode").innerHTML = options(MODE_LABEL, "Group or individual");
-  $("#lighting").innerHTML = options(LIGHT_LABEL, "Any lighting");
+  $("#type").innerHTML = options(TYPE_LABEL, "All spaces", ROOMS.map((r) => r.type));
+  $("#mode").innerHTML = options(MODE_LABEL, "Group, quiet or general", ROOMS.map((r) => r.mode));
+  $("#lighting").innerHTML = options(LIGHT_LABEL, "Any lighting", ROOMS.map((r) => r.lighting));
+  $("#exclusive").textContent = EXCLUSIVE_NOTE;
 
   $("#tabs").addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-building]");

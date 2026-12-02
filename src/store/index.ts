@@ -15,7 +15,7 @@ export async function createStore(): Promise<Store> {
   if (env.VITE_FIREBASE_PROJECT_ID && env.VITE_FIREBASE_API_KEY) {
     try {
       const { FirestoreStore } = await import("./firestore");
-      return new FirestoreStore({
+      return await FirestoreStore.connect({
         apiKey: env.VITE_FIREBASE_API_KEY,
         authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
         projectId: env.VITE_FIREBASE_PROJECT_ID,

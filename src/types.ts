@@ -1,6 +1,6 @@
 export type Day = 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = Sunday
 
-/** "HH:MM"; "24:00" means midnight at the end of the day. */
+/** "HH:MM". A close time at or before the open time means "next day" (e.g. 07:00–05:00). "24:00" = midnight. */
 export type HHMM = string;
 
 export interface Hours {
@@ -8,25 +8,22 @@ export interface Hours {
   close: HHMM;
 }
 
-/** Opening hours per weekday; null = closed all day. */
-export type WeeklyHours = Record<Day, Hours | null>;
+/** Opening hours for weekdays, Saturday and Sunday. null = reserved for exams that day. */
+export interface RoomHours {
+  weekday: Hours | null;
+  sat: Hours | null;
+  sun: Hours | null;
+}
 
 export interface Building {
   id: string;
   name: string;
   short: string;
-  hours: WeeklyHours;
 }
 
-export type SpaceType = "study" | "lab" | "class" | "hall";
-export type StudyMode = "group" | "individual";
+export type SpaceType = "study" | "lab" | "class" | "library";
+export type StudyMode = "group" | "quiet" | "general";
 export type Lighting = "bright" | "dim" | "none";
-
-export interface ClassSlot {
-  start: HHMM;
-  end: HHMM;
-  label: string;
-}
 
 export interface Room {
   id: string;
@@ -35,10 +32,10 @@ export interface Room {
   type: SpaceType;
   mode: StudyMode;
   lighting: Lighting;
+  /** Estimated capacity (used for the "full" meter). */
   seats: number;
   features: string[];
-  /** Weekly timetable: weekday -> booked slots. */
-  schedule: Partial<Record<Day, ClassSlot[]>>;
+  hours: RoomHours;
 }
 
 /** Live, crowd-sourced state for one room (what the database stores). */
@@ -51,13 +48,13 @@ export interface LiveRoom {
 
 export type LiveState = Record<string, LiveRoom>;
 
-export type StatusKey = "free" | "soon" | "full" | "busy" | "closed";
+export type StatusKey = "free" | "soon" | "full" | "exam" | "closed";
 
 export interface RoomStatus {
   key: StatusKey;
   label: string;
   detail: string;
-  /** Minutes the room stays usable from now (0 if not usable). */
+  /** Minutes the room stays open from now (0 if not open). */
   freeFor: number;
   here: number;
   rank: number;

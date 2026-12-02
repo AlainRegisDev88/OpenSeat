@@ -8,22 +8,13 @@ Built for the GDG Ashesi hackathon.
 
 ## How status is decided
 
-Each space is checked in this order:
+Opening hours come from the **ASC Academic Committee's Revision and Final Exams Classroom Schedule** for the 2025/2026 Spring semester. That covers 25 spaces across Nutor, Apt, Jackson, Databank and Norton Motulsky Halls, plus Greene Lounge, the Fab Lab, the engineering and science labs, and Warren Library.
 
-1. **Building hours.** For example, the Todd & Ruth Warren Library is open until **midnight on weekdays** and until **22:00 on weekends**. Academic buildings close on Sunday, and labs keep daytime hours.
-2. **Lighting.** Rooms with no lights count as unusable after sunset (about 18:15 in Berekuso).
-3. **Timetable.** A room shows *In class* while a class is scheduled in it.
-4. **Students.** **I'm here** holds a seat for 90 minutes. **It's full** marks the room full for 30 minutes.
-
-Free rooms show how long they stay free and why that time ends: *"Free until 13:30 (1h 30m) · then Data Structures"*.
-
-## Features
-
-- Covers real Ashesi buildings: Todd & Ruth Warren Library, Nutor Hall, King Engineering Building, Radichel Hall, The Garage and Norton Motulsky Hall
-- Filters for **group or individual** study, **lighting** (bright, dim or no lights) and space type, plus search
-- Shows opening hours for each building
-- **Plan ahead:** preview any day and time
-- Live updates through a Firestore database, with a local fallback
+- **Overnight hours are handled.** For example, Nutor Hall 100 is open 7:00 AM–5:00 AM, so at 3 AM on Tuesday it still shows as open.
+- Days the sheet marks **Closed** mean the room is reserved for exams. They show as **Exam venue**, never as "closed".
+- **Group spaces** (Greene Lounge, Norton Motulsky 207A) and **quiet classrooms** (Apt Hall 217, Databank Hall 218) have their own filter.
+- **Students:** **I'm here** holds a seat for 90 minutes. **It's full** marks a room full for 30 minutes.
+- King Engineering 202 & 204 and the new Multipurpose Lecture Hall are exclusive to Mechatronics Masters classes, so they aren't listed.
 
 ## Run it
 
@@ -35,6 +26,17 @@ npm run dev        # http://localhost:5173
 npm test           # status engine tests
 npm run build      # production build in dist/
 ```
+
+## Deploy to Firebase Hosting
+
+```bash
+npm run build
+firebase login
+firebase use --add            # pick your Firebase project
+firebase deploy --only hosting
+```
+
+No Firebase CLI? On Windows, download the standalone binary from https://firebase.tools (no npm needed).
 
 ## Database (optional)
 
@@ -51,10 +53,10 @@ Live data is stored in `rooms/{roomId}` as `{ checkins: number[], fullUntil: num
 ```
 src/
   data/buildings.ts   Ashesi buildings and opening hours
-  data/rooms.ts       rooms, attributes and timetable
-  lib/status.ts       status engine (hours, lighting, classes, check-ins)
+  data/rooms.ts       25 spaces with official revision-period hours
+  lib/status.ts       status engine (overnight hours, exam days, check-ins)
   store/              database: Firestore or local fallback
   main.ts             UI
 ```
 
-> Building names are real. **Room labels and the timetable are demo data**, to be replaced with the Registrar's export.
+> Room names and hours follow the official revision schedule. Seat counts and lighting are estimates.

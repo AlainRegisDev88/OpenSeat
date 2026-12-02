@@ -7,10 +7,12 @@ export function toMin(t: HHMM): number {
   return h * 60 + m;
 }
 
+/** Formats minutes since the start of a day; values past 24:00 wrap to the next day. */
 export function fmt(min: number): string {
-  if (min >= 1440) return "midnight";
-  const h = Math.floor(min / 60);
-  const m = min % 60;
+  if (min === 1440) return "midnight";
+  const w = ((min % 1440) + 1440) % 1440;
+  const h = Math.floor(w / 60);
+  const m = w % 60;
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 

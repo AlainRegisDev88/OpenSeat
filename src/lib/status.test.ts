@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUILDING_BY_ID } from "../data/buildings";
 import { ROOMS } from "../data/rooms";
 import { statusOf } from "./status";
 import type { Day } from "../types";
@@ -8,36 +7,30 @@ const at = (day: Day, hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number);
   return { day, minutes: h * 60 + m, live: false };
 };
-const room = (id: string) => ROOMS.find((r) => r.id === id)!;
-const st = (id: string, day: Day, t: string) =>
-  statusOf(room(id), BUILDING_BY_ID[room(id).building], at(day, t));
+const st = (id: string, day: Day, t: string) => statusOf(ROOMS.find((r) => r.id === id)!, at(day, t));
 
-describe("library hours", () => {
-  it("is open until midnight on weekdays", () => {
-    expect(st("lib-gs1", 3, "23:30").key).toBe("free");
-    expect(st("lib-gs1", 3, "23:30").detail).toContain("midnight");
+describe("exam-period schedule", () => {
+  it("keeps 7am–5am rooms open past midnight", () => {
+    expect(st("nut-100", 2, "03:00").key).toBe("free");       // Tue 3am, from Mon window
+    expect(st("nut-100", 2, "03:00").detail).toContain("05:00");
+    expect(st("nut-100", 2, "05:30").key).toBe("closed");     // gap 5–7am
   });
-  it("closes at 22:00 on weekends", () => {
-    expect(st("lib-gs1", 6, "21:00").key).toBe("free");
-    expect(st("lib-gs1", 6, "22:00").key).toBe("closed");
-    expect(st("lib-gs1", 0, "22:30").key).toBe("closed");
+  it("library: 8am–2am weekdays, 9am–midnight Sat, 2pm–midnight Sun", () => {
+    expect(st("library", 3, "01:00").key).toBe("free");
+    expect(st("library", 6, "23:30").detail).toContain("midnight");
+    expect(st("library", 0, "10:00").detail).toBe("Opens today 14:00");
+    expect(st("library", 0, "15:00").key).toBe("free");
   });
-  it("is closed before opening", () => {
-    expect(st("lib-gs1", 1, "06:30").detail).toBe("Opens at 07:00");
+  it("shows 'Closed' days as exam venues, not closed", () => {
+    expect(st("fab-103", 6, "12:00").key).toBe("exam");
+    expect(st("nmh-207a", 6, "12:00").label).toBe("Exam venue");
   });
-});
-
-describe("timetable and lighting", () => {
-  it("shows a room as in class during a scheduled slot", () => {
-    expect(st("nut-100", 1, "08:30").key).toBe("busy");
+  it("Saturday overnight carries into Sunday", () => {
+    expect(st("nut-100", 0, "04:00").key).toBe("free");       // Sat 9am–5am
+    expect(st("nut-100", 0, "10:00").key).toBe("exam");       // Sunday exams
   });
-  it("counts free time up to the next class", () => {
-    expect(st("nut-100", 1, "12:00").detail).toContain("Free until 13:30");
-  });
-  it("marks unlit rooms unusable after sunset", () => {
-    expect(st("nut-lounge", 2, "19:00").label).toBe("Too dark");
-  });
-  it("academic buildings are closed on Sunday", () => {
-    expect(st("nut-207", 0, "12:00").key).toBe("closed");
+  it("labs keep 8am–6pm on weekdays", () => {
+    expect(st("mech-lab", 1, "17:45").key).toBe("soon");
+    expect(st("mech-lab", 1, "18:00").key).not.toBe("free");
   });
 });

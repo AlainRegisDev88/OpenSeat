@@ -1,9 +1,11 @@
-import { initializeApp } from "firebase/app";
-import {
-  arrayRemove, arrayUnion, collection, doc, getFirestore, onSnapshot, setDoc,
-} from "firebase/firestore";
 import type { LiveRoom, LiveState } from "../types";
 import type { Store } from "./index";
+
+// Firebase is loaded from Google's CDN at runtime, so `npm install` stays small and fast.
+const SDK = "https://www.gstatic.com/firebasejs/10.14.1";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type FirestoreMod = any;
 
 /**
  * Firestore store: every device on campus sees the same check-ins in real time.
@@ -11,16 +13,20 @@ import type { Store } from "./index";
  */
 export class FirestoreStore implements Store {
   readonly kind = "firestore" as const;
-  private db;
 
-  constructor(config: Record<string, string | undefined>) {
-    this.db = getFirestore(initializeApp(config));
+  private constructor(private fs: FirestoreMod, private db: unknown) {}
+
+  static async connect(config: Record<string, string | undefined>): Promise<FirestoreStore> {
+    const app = await import(/* @vite-ignore */ `${SDK}/firebase-app.js`);
+    const fs: FirestoreMod = await import(/* @vite-ignore */ `${SDK}/firebase-firestore.js`);
+    const db = fs.getFirestore(app.initializeApp(config));
+    return new FirestoreStore(fs, db);
   }
 
   subscribe(cb: (s: LiveState) => void) {
-    onSnapshot(collection(this.db, "rooms"), (snap) => {
+    this.fs.onSnapshot(this.fs.collection(this.db, "rooms"), (snap: any) => {
       const state: LiveState = {};
-      snap.forEach((d) => {
+      snap.forEach((d: any) => {
         const data = d.data() as Partial<LiveRoom>;
         state[d.id] = { checkins: data.checkins ?? [], fullUntil: data.fullUntil ?? 0 };
       });
@@ -28,15 +34,19 @@ export class FirestoreStore implements Store {
     });
   }
 
+  private ref(roomId: string) {
+    return this.fs.doc(this.db, "rooms", roomId);
+  }
+
   async checkIn(roomId: string, until: number) {
-    await setDoc(doc(this.db, "rooms", roomId), { checkins: arrayUnion(until) }, { merge: true });
+    await this.fs.setDoc(this.ref(roomId), { checkins: this.fs.arrayUnion(until) }, { merge: true });
   }
 
   async checkOut(roomId: string, until: number) {
-    await setDoc(doc(this.db, "rooms", roomId), { checkins: arrayRemove(until) }, { merge: true });
+    await this.fs.setDoc(this.ref(roomId), { checkins: this.fs.arrayRemove(until) }, { merge: true });
   }
 
   async setFull(roomId: string, until: number) {
-    await setDoc(doc(this.db, "rooms", roomId), { fullUntil: until }, { merge: true });
+    await this.fs.setDoc(this.ref(roomId), { fullUntil: until }, { merge: true });
   }
 }

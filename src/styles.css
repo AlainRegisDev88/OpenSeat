@@ -141,3 +141,9 @@ body {
 .s-closed h3, .s-closed .detail { color: var(--muted); }
 .s-closed .pill { color: var(--busy); }
 .controls select { max-width: 100%; }
+.notice { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.notice b { color: var(--maroon); }
+.hrs { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.s-exam { --c: #b9b1ae; --cbg: var(--busy-bg); }
+.s-exam h3, .s-exam .detail { color: var(--muted); }
+.s-exam .pill { color: var(--busy); }
