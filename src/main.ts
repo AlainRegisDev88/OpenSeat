@@ -113,27 +113,27 @@ function card(room: Room, st: RoomStatus, t: Moment): string {
   const cover = room.photo
     ? `<img src="${room.photo}" alt="" loading="lazy" />`
     : `<span class="code">${esc(roomCode(room))}</span>`;
+  const style = room.mode !== "general"
+    ? `<span class="style style-${room.mode}">${room.mode === "quiet" ? "Quiet" : "Group"}</span>` : "";
   return `
   <article class="card s-${st.key}${isMine ? " is-mine" : ""}">
-    <div class="cover b-${room.building}">
-      ${cover}
-      <span class="pill">${esc(st.label)}</span>
-      ${room.mode !== "general" ? `<span class="style style-${room.mode}">${room.mode === "quiet" ? "Quiet" : "Group"}</span>` : ""}
-    </div>
+    <div class="cover b-${room.building}">${cover}</div>
     <div class="body">
-      <h3>${esc(room.name)}</h3>
-      <p class="meta">${esc(b.name)} · ~${room.seats} seats${room.lighting !== "bright" ? ` · ${LIGHT_LABEL[room.lighting]}` : ""}</p>
+      <div class="head">
+        <h3>${esc(room.name)}</h3>
+        <span class="pill">${esc(st.label)}</span>
+      </div>
+      <p class="meta">${style}${esc(b.short)} · ~${room.seats} seats${room.lighting !== "bright" ? ` · ${LIGHT_LABEL[room.lighting]}` : ""}</p>
       <p class="until">${esc(st.detail)}</p>
+      <p class="hrs">${DAY_NAMES[t.day]} ${esc(hoursLabel(room, t.day))}${st.examDay ? ` · <span class="examnote">exam day</span>` : ""}</p>
       ${st.here ? `<div class="meter" aria-label="${st.here} of ${room.seats} seats taken"><span style="width:${pct}%"></span></div>` : ""}
-      <p class="hrs">${DAY_NAMES[t.day]} ${esc(hoursLabel(room, t.day))}</p>
-      ${st.examDay ? `<p class="examnote">Exam day: busy during sittings</p>` : ""}
-      ${canAct ? `<div class="actions">
-        ${isMine
-          ? `<button class="btn ghost" data-act="out" data-id="${room.id}">Leave</button>`
-          : st.key === "full" ? "" : `<button class="btn primary" data-act="in" data-id="${room.id}">Join</button>`}
-        <button class="btn text" data-act="full" data-id="${room.id}">${st.key === "full" ? "Seats opened" : "It’s full"}</button>
-      </div>` : ""}
     </div>
+    ${canAct ? `<div class="actions">
+      ${isMine
+        ? `<button class="btn ghost" data-act="out" data-id="${room.id}">Leave</button>`
+        : st.key === "full" ? "" : `<button class="btn primary" data-act="in" data-id="${room.id}">Join</button>`}
+      <button class="btn text" data-act="full" data-id="${room.id}">${st.key === "full" ? "Seats opened" : "It’s full"}</button>
+    </div>` : ""}
   </article>`;
 }
 
