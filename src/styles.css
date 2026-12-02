@@ -128,3 +128,16 @@ body {
   .room-actions .btn { flex: 1; }
   .preview { margin-left: 0; }
 }
+
+/* opening hours strip */
+.hours { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.hours b { color: var(--ink); font-weight: 600; }
+
+/* room attributes */
+.tags .attr { color: var(--ink); background: var(--busy-bg); border-color: transparent; font-weight: 600; }
+.tags .light-none { background: #2a2424; color: #fff; }
+.tags .light-dim { background: #e9e3d6; }
+.s-closed { --c: #b9b1ae; --cbg: var(--busy-bg); opacity: .78; }
+.s-closed h3, .s-closed .detail { color: var(--muted); }
+.s-closed .pill { color: var(--busy); }
+.controls select { max-width: 100%; }
