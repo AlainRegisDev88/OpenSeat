@@ -96,20 +96,19 @@ button { font: inherit; }
 .link { background: none; border: 0; padding: 0; color: var(--maroon); font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 /* ---------- cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 14px; margin-top: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; align-items: stretch; margin-top: 16px; }
 .card {
-  display: flex; flex-direction: column; overflow: hidden;
+  display: flex; flex-direction: column; overflow: hidden; height: 100%;
+  box-shadow: 0 1px 2px rgba(31,26,26,.06); transition: box-shadow .15s, transform .15s;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
 }
+.card:hover { box-shadow: 0 4px 14px rgba(31,26,26,.10); transform: translateY(-1px); }
 .card.is-mine { border-color: var(--maroon); box-shadow: 0 0 0 1px var(--maroon); }
 
-.cover { position: relative; height: 104px; display: grid; place-items: center; overflow: hidden; background: var(--cov, #8a1c24); }
+.cover { position: relative; height: 76px; display: grid; place-items: center; overflow: hidden; background: var(--cov, #8a1c24); }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cover::after { /* subtle architectural line pattern */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 22px);
-}
-.code { position: relative; z-index: 1; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 38px; color: rgba(255,255,255,.92); letter-spacing: .5px; }
+
+.code { position: relative; z-index: 1; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 30px; color: rgba(255,255,255,.95); letter-spacing: .5px; }
 .b-library  { --cov: #6b141b; }
 .b-nutor    { --cov: #8a1c24; }
 .b-apt      { --cov: #7a4a2a; }
@@ -137,10 +136,10 @@ button { font: inherit; }
 .s-exam, .s-after { --c: var(--busy); }
 .s-exam .cover, .s-after .cover { filter: grayscale(.85) brightness(1.05); }
 
-.body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; flex: 1; }
+.body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; flex: 1; }
 .body h3 { margin: 0; font-size: 16.5px; line-height: 1.25; }
 .meta { margin: 0; color: var(--muted); font-size: 13.5px; }
-.until { margin: 6px 0 0; font-weight: 600; font-size: 14.5px; color: var(--c); }
+.until { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; font-size: 14.5px; color: var(--c); }
 .s-free .until { color: var(--ink); }
 .hrs { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .examnote { margin: 2px 0 0; font-size: 12.5px; color: var(--soon); font-weight: 600; }
