@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>OpenSeat · Ashesi</title>
-  <meta name="description" content="See which study rooms, labs and classrooms at Ashesi University are free right now." />
+  <meta name="description" content="Find a free study room at Ashesi University right now." />
   <meta name="theme-color" content="#8a1c24" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,54 +12,67 @@
 </head>
 <body>
   <header class="top">
-    <div class="wrap top-inner">
-      <div class="brand">
-        <span class="mark" aria-hidden="true">OS</span>
-        <div>
-          <strong>OpenSeat</strong>
-          <small>Ashesi University · Berekuso</small>
-        </div>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">OS</span>
+      <div>
+        <strong>OpenSeat</strong>
+        <small>Ashesi University</small>
       </div>
-      <div class="clock">
-        <span id="clock-mode" class="mode">Live</span>
-        <span id="clock"></span>
-      </div>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Search a room, e.g. Apt 217, PCs, lounge" aria-label="Search rooms" />
+    <div class="clock">
+      <span id="clock-mode" class="mode">Live</span>
+      <span id="clock"></span>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <h1><span id="free-count">0</span> of <span id="total-count">0</span> spaces free <span id="when">right now</span></h1>
-      <p>About <strong id="seat-count">0</strong> open seats on campus. Check in when you sit down, so the next person doesn't walk the whole building.</p>
-    </section>
+  <div class="shell">
+    <aside class="side" aria-label="Filters">
+      <section>
+        <h2>Study style</h2>
+        <div id="modes" class="navlist"></div>
+      </section>
+      <section>
+        <h2>Building</h2>
+        <div id="buildings" class="navlist"></div>
+      </section>
+      <section>
+        <h2>Space</h2>
+        <div id="types" class="navlist"></div>
+      </section>
+      <section class="plan">
+        <h2>Plan ahead</h2>
+        <div class="plan-row">
+          <select id="pv-day" aria-label="Day">
+            <option value="live">Now</option>
+            <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
+            <option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option><option value="0">Sun</option>
+          </select>
+          <input id="pv-time" type="time" value="10:00" step="900" disabled aria-label="Time" />
+        </div>
+      </section>
+      <p class="side-note">Hours: ASC revision &amp; final exams schedule, Spring 2025/26. <span id="exclusive"></span></p>
+    </aside>
 
-    <p id="mine" class="mine" hidden></p>
-
-    <nav id="tabs" class="tabs" aria-label="Filter by building"></nav>
-    <p class="notice"><b>Revision &amp; final exams schedule</b> · 2025/2026 Spring · hours from the ASC Academic Committee. Days marked for exams are shown as <i>Exam venue</i>.</p>
-
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search rooms, e.g. whiteboard, PCs, Apt 217" aria-label="Search rooms" />
-      <select id="type" aria-label="Space type"></select>
-      <select id="mode" aria-label="Group or individual"></select>
-      <select id="lighting" aria-label="Lighting"></select>
-      <label class="toggle"><input id="free-only" type="checkbox" /> Free only</label>
-      <div class="preview" title="Plan ahead: see what will be free later">
-        <select id="pv-day" aria-label="Day">
-          <option value="live">Now</option>
-          <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
-          <option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option><option value="0">Sun</option>
-        </select>
-        <input id="pv-time" type="time" value="10:00" step="900" disabled aria-label="Time" />
+    <main class="main">
+      <div class="summary">
+        <h1><span id="free-count">0</span> <span id="free-word">spaces</span> free <span id="when">now</span></h1>
+        <p id="breakdown" class="breakdown"></p>
       </div>
-    </div>
 
-    <section id="rooms" class="rooms" aria-live="polite"></section>
+      <p id="mine" class="mine" hidden></p>
 
-    <footer class="foot">
-      <span id="sync"></span> · Status combines the official revision-period hours with student check-ins. <span id="exclusive"></span> A check-in holds a seat for 90 minutes. Built for GDG Ashesi.
-    </footer>
-  </main>
+      <section id="free-grid" class="grid" aria-live="polite"></section>
+      <p id="none" class="empty" hidden>Nothing free matches these filters right now. Try another building or study style.</p>
+
+      <details id="unavail" class="unavail">
+        <summary>Not available right now <span id="unavail-count"></span></summary>
+        <div id="unavail-grid" class="grid"></div>
+      </details>
+
+      <footer class="foot"><span id="sync"></span> · Tap <b>Join</b> when you sit down. Your seat is counted for 90 minutes.</footer>
+    </main>
+  </div>
 
   <div id="toast" class="toast" role="status"></div>
   <script type="module" src="/src/main.ts"></script>

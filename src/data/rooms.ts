@@ -1,8 +1,9 @@
 import type { Hours, Lighting, Room, RoomHours, SpaceType, StudyMode } from "../types";
 
 // Source: ASC Academic Committee — "Revision and Final Exams Classroom Schedule",
-// 2025/2026 Spring Semester. Where the sheet says "Closed", the space is
-// reserved for exams that day (shown as "Exam venue", not as closed).
+// 2025/2026 Spring Semester. Where the sheet says "Closed", the room hosts exams
+// that day: it is never shown as closed, only busy during sittings (see status.ts).
+// The library keeps its regular (non-exam) hours.
 // Seat counts and lighting are estimates.
 
 const h = (open: string, close: string): Hours => ({ open, close });
@@ -12,7 +13,7 @@ const LABDAY = h("08:00", "18:00");  // 8:00 AM – 6:00 PM
 const W5 = h("09:00", "05:00");      // weekend 9:00 AM – 5:00 AM
 const W2 = h("09:00", "02:00");      // weekend 9:00 AM – 2:00 AM
 const W12 = h("09:00", "24:00");     // weekend 9:00 AM – 12:00 AM (midnight)
-const EXAM = null;
+const EXAM = null; // exam day — see EXAM_DAY_HOURS / EXAM_SITTINGS
 
 const hrs = (weekday: Hours | null, sat: Hours | null, sun: Hours | null): RoomHours => ({ weekday, sat, sun });
 
@@ -46,8 +47,9 @@ export const ROOMS: Room[] = [
   room("dry-labs", "nutor", "Dry Labs (Nutor Building)", "lab", "general", 24, ["Lab benches"], hrs(LABDAY, EXAM, EXAM)),
   room("bio-lab", "labs", "Bio Engineering Lab", "lab", "general", 20, ["Lab benches"], hrs(LABDAY, EXAM, EXAM)),
   room("sci-lab", "labs", "Science Lab", "lab", "general", 24, ["Lab benches"], hrs(LABDAY, EXAM, EXAM)),
-  room("library", "library", "Warren Library", "library", "quiet", 150, ["Services from 09:00", "Silent", "Sockets"],
-    hrs(h("08:00", "02:00"), W12, h("14:00", "24:00"))),
+  // Library keeps its regular hours: midnight on weekdays, 10pm on weekends.
+  room("library", "library", "Warren Library", "library", "quiet", 150, ["Silent", "Sockets", "Wi-Fi"],
+    hrs(h("07:00", "24:00"), h("09:00", "22:00"), h("09:00", "22:00"))),
 ];
 
 export const TYPE_LABEL: Record<SpaceType, string> = {

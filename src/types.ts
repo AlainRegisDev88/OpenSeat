@@ -8,7 +8,7 @@ export interface Hours {
   close: HHMM;
 }
 
-/** Opening hours for weekdays, Saturday and Sunday. null = reserved for exams that day. */
+/** Opening hours for weekdays, Saturday and Sunday. null = exam day (schedule says "Closed"). */
 export interface RoomHours {
   weekday: Hours | null;
   sat: Hours | null;
@@ -36,6 +36,8 @@ export interface Room {
   seats: number;
   features: string[];
   hours: RoomHours;
+  /** Optional photo path, e.g. "/rooms/apt-217.jpg" (in public/). */
+  photo?: string;
 }
 
 /** Live, crowd-sourced state for one room (what the database stores). */
@@ -48,7 +50,7 @@ export interface LiveRoom {
 
 export type LiveState = Record<string, LiveRoom>;
 
-export type StatusKey = "free" | "soon" | "full" | "exam" | "closed";
+export type StatusKey = "free" | "soon" | "full" | "exam" | "after";
 
 export interface RoomStatus {
   key: StatusKey;
@@ -58,6 +60,8 @@ export interface RoomStatus {
   freeFor: number;
   here: number;
   rank: number;
+  /** Room hosts exam sittings today (the schedule marks it "Closed"). */
+  examDay: boolean;
 }
 
 export interface Moment {

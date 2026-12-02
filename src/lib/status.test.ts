@@ -9,28 +9,32 @@ const at = (day: Day, hhmm: string) => {
 };
 const st = (id: string, day: Day, t: string) => statusOf(ROOMS.find((r) => r.id === id)!, at(day, t));
 
-describe("exam-period schedule", () => {
+describe("revision-period schedule", () => {
   it("keeps 7am–5am rooms open past midnight", () => {
-    expect(st("nut-100", 2, "03:00").key).toBe("free");       // Tue 3am, from Mon window
+    expect(st("nut-100", 2, "03:00").key).toBe("free");
     expect(st("nut-100", 2, "03:00").detail).toContain("05:00");
-    expect(st("nut-100", 2, "05:30").key).toBe("closed");     // gap 5–7am
+    expect(st("nut-100", 2, "05:30").key).toBe("after");
   });
-  it("library: 8am–2am weekdays, 9am–midnight Sat, 2pm–midnight Sun", () => {
-    expect(st("library", 3, "01:00").key).toBe("free");
-    expect(st("library", 6, "23:30").detail).toContain("midnight");
-    expect(st("library", 0, "10:00").detail).toBe("Opens today 14:00");
-    expect(st("library", 0, "15:00").key).toBe("free");
+  it("library: regular hours — midnight weekdays, 22:00 weekends", () => {
+    expect(st("library", 3, "23:30").detail).toContain("midnight");
+    expect(st("library", 6, "21:00").key).toBe("free");
+    expect(st("library", 6, "22:00").key).toBe("after");
+    expect(st("library", 0, "10:00").key).toBe("free");
   });
-  it("shows 'Closed' days as exam venues, not closed", () => {
-    expect(st("fab-103", 6, "12:00").key).toBe("exam");
-    expect(st("nmh-207a", 6, "12:00").label).toBe("Exam venue");
+  it("never shows 'closed' on exam days: busy during sittings, free between", () => {
+    expect(st("fab-103", 6, "10:00").key).toBe("exam");
+    expect(st("fab-103", 6, "12:30").key).toBe("free");
+    expect(st("fab-103", 6, "12:30").detail).toContain("exam sitting");
+    expect(st("fab-103", 6, "18:00").key).toBe("free");
+    for (const r of ROOMS) for (const d of [0, 1, 6] as Day[]) {
+      expect(statusOf(r, at(d, "13:00")).key).not.toBe("after");
+    }
   });
   it("Saturday overnight carries into Sunday", () => {
-    expect(st("nut-100", 0, "04:00").key).toBe("free");       // Sat 9am–5am
-    expect(st("nut-100", 0, "10:00").key).toBe("exam");       // Sunday exams
+    expect(st("nut-100", 0, "04:00").key).toBe("free");
   });
   it("labs keep 8am–6pm on weekdays", () => {
     expect(st("mech-lab", 1, "17:45").key).toBe("soon");
-    expect(st("mech-lab", 1, "18:00").key).not.toBe("free");
+    expect(st("mech-lab", 1, "18:00").key).toBe("after");
   });
 });
