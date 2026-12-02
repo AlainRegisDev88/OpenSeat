@@ -96,9 +96,9 @@ button { font: inherit; }
 .link { background: none; border: 0; padding: 0; color: var(--maroon); font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 /* ---------- cards (compact horizontal) ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; align-items: start; margin-top: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start; align-content: start; margin-top: 16px; }
 .card {
-  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px;
+  display: flex; align-items: flex-start; gap: 14px; height: auto; min-height: 0; align-self: start;
   padding: 12px 14px 12px 12px; background: var(--card);
   border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: 0 1px 2px rgba(31,26,26,.05); transition: box-shadow .15s;
@@ -108,7 +108,7 @@ button { font: inherit; }
 
 .cover {
   position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden;
-  display: grid; place-items: center; background: var(--cov, #8a1c24); align-self: start;
+  display: grid; place-items: center; background: var(--cov, #8a1c24); flex: none;
 }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .code { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 19px; color: #fff; letter-spacing: .3px; }
@@ -128,7 +128,8 @@ button { font: inherit; }
 .s-exam, .s-after { --c: var(--busy); --cbg: var(--busy-bg); }
 .s-exam .cover, .s-after .cover { filter: grayscale(.85); opacity: .75; }
 
-.body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.body { flex: 1; min-width: 0; display: block; }
+.body > * + * { margin-top: 2px; }
 .head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .head h3 { margin: 0; font-size: 16px; line-height: 1.25; }
 .pill { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--cbg); color: var(--c); white-space: nowrap; }
@@ -143,7 +144,7 @@ button { font: inherit; }
 .meter { margin-top: 5px; height: 4px; max-width: 180px; background: var(--busy-bg); border-radius: 99px; overflow: hidden; }
 .meter span { display: block; height: 100%; background: var(--c); }
 
-.actions { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 10px !important; }
 .btn { font-weight: 700; font-size: 14px; padding: 7px 16px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .btn.primary { background: var(--maroon); color: #fff; border: 1px solid var(--maroon); }
 .btn.primary:hover { background: var(--maroon-dark); }
@@ -187,9 +188,8 @@ button { font: inherit; }
   .grid { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-width: 480px) {
-  .card { grid-template-columns: 48px 1fr; gap: 10px; }
+  .card { gap: 10px; }
   .cover { width: 48px; height: 48px; }
   .code { font-size: 15px; }
-  .actions { grid-column: 1 / -1; flex-direction: row; align-items: center; }
   .actions .btn.primary, .actions .btn.ghost { flex: 1; }
 }

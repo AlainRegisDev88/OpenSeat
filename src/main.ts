@@ -127,13 +127,14 @@ function card(room: Room, st: RoomStatus, t: Moment): string {
       <p class="until">${esc(st.detail)}</p>
       <p class="hrs">${DAY_NAMES[t.day]} ${esc(hoursLabel(room, t.day))}${st.examDay ? ` · <span class="examnote">exam day</span>` : ""}</p>
       ${st.here ? `<div class="meter" aria-label="${st.here} of ${room.seats} seats taken"><span style="width:${pct}%"></span></div>` : ""}
-    </div>
-    ${canAct ? `<div class="actions">
+  ${canAct ? `<div class="actions">
       ${isMine
         ? `<button class="btn ghost" data-act="out" data-id="${room.id}">Leave</button>`
         : st.key === "full" ? "" : `<button class="btn primary" data-act="in" data-id="${room.id}">Join</button>`}
       <button class="btn text" data-act="full" data-id="${room.id}">${st.key === "full" ? "Seats opened" : "It’s full"}</button>
     </div>` : ""}
+    </div>
+
   </article>`;
 }
 
