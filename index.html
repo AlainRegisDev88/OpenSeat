@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenSeat · Ashesi</title>
+  <meta name="description" content="See which study rooms, labs and classrooms at Ashesi University are free right now." />
+  <meta name="theme-color" content="#8a1c24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">OS</span>
+        <div>
+          <strong>OpenSeat</strong>
+          <small>Ashesi University · Berekuso</small>
+        </div>
+      </div>
+      <div class="clock">
+        <span id="clock-mode" class="mode">Live</span>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1><span id="free-count">0</span> of <span id="total-count">0</span> spaces free <span id="when">right now</span></h1>
+      <p>About <strong id="seat-count">0</strong> open seats on campus. Check in when you sit down, so the next person doesn't walk the whole building.</p>
+    </section>
+
+    <p id="mine" class="mine" hidden></p>
+
+    <nav id="tabs" class="tabs" aria-label="Filter by building"></nav>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search rooms, e.g. whiteboard, PCs, Nutor 207" aria-label="Search rooms" />
+      <select id="type" aria-label="Space type"></select>
+      <label class="toggle"><input id="free-only" type="checkbox" /> Free only</label>
+      <div class="preview" title="Plan ahead: see what will be free later">
+        <select id="pv-day" aria-label="Day">
+          <option value="live">Now</option>
+          <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
+          <option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option>
+        </select>
+        <input id="pv-time" type="time" value="10:00" step="900" disabled aria-label="Time" />
+      </div>
+    </div>
+
+    <section id="rooms" class="rooms" aria-live="polite"></section>
+
+    <footer class="foot">
+      Status combines the class timetable with student check-ins. A check-in holds a seat for 90 minutes. Built for GDG Ashesi.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

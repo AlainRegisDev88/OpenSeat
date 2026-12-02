@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Dependencies / build (if tooling is added later)
+node_modules/
+dist/
+.cache/
+
+# Env & secrets
+.env
+.env.*
+firebase-debug.log
+.firebase/
+
+# Logs
+*.log
